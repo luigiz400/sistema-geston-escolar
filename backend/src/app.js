@@ -15,7 +15,13 @@ const app = express();
 // ==========================================
 
 // Permitir peticiones desde otros orígenes (esencial para conectar con tu Frontend en React)
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://sistema-geston-escolar.vercel.app'
+  ],
+  credentials: true
+}));
 
 // Permitir que Express entienda peticiones con formato JSON en el cuerpo (req.body)
 app.use(express.json());
